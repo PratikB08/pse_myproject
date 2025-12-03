@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EduTask | Teacher</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h1>EduTask</h1>
+    <p>Welcome Back ..!!</p>
+    <h2>Name</h2>
+    
+    <div class="class-selector">
+      <p>View Tasks For:</p>
+      <button onclick="selectClass('Class 1')">Class 1</button>
+      <button onclick="selectClass('Class 2')">Class 2</button>
+      <button onclick="selectClass('Class 3')">Class 3</button>
+      <button onclick="selectClass('Class 4')">Class 4</button>
+      <button onclick="selectClass('Class 5')">Class 5</button>
+    </div>
+    
+    <button onclick="logout()">Logout</button>
+  </div>
+  
+  <div class="main-content">
+    <h3>Add New Task</h3>
+    <div class="form add-task-form">
+      <div class="form-row-1">
+        <select id="class-select" required>
+          <option value="">-- Select Class --</option>
+          <option value="Class 1">Class 1</option>
+          <option value="Class 2">Class 2</option>
+          <option value="Class 3">Class 3</option>
+          <option value="Class 4">Class 4</option>
+          <option value="Class 5">Class 5</option>
+        </select>
+        <input type="text" id="subject" placeholder="Subject *">
+        <input type="date" id="due-date">
+      </div>
+      <div class="form-row-2">
+        <textarea id="description" placeholder="Description"></textarea>
+        <button onclick="addTask()" class="add-task-btn">Add Task</button>
+      </div>
+    </div>
+    
+    <div class="tasks-container" id="teacher-tasks">
+      <h2>Tasks</h2> 
+      <p>Please wait...</p>
+    </div>
+  </div>
+
+  <div id="edit-form-container" class="edit-modal">
+    <div class="edit-form-content">
+      <h3>Edit Task</h3>
+      <input type="hidden" id="edit-task-id">
+      <input type="text" id="edit-subject" placeholder="Subject *">
+      <input type="date" id="edit-due-date">
+      <textarea id="edit-description" placeholder="Description"></textarea>
+      <div class="modal-actions">
+        <button onclick="saveEdit()">Save</button>
+        <button onclick="cancelEdit()" class="cancel-btn">Cancel</button>
+        <button onclick="deleteTask()" class="delete-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/firebase.js" type="module"></script>
+  <script src="js/teacher.js" type="module"></script>
+</body>
+</html>

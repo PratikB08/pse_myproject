@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EduTask | Student</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h1>EduTask</h1>
+    <p>Welcome Back ..!!</p>
+    <h2>Name</h2>
+    <p>Class : <span id="class"></span></p> 
+    <p>Total Tasks<br><span id="task-count">0</span></p>
+    <p>Deadlines To Complete<br><span id="deadline-count">0</span></p>
+    <button onclick="logout()">Logout</button>
+  </div>
+  <div class="main-content">
+    <div class="tabs">
+      <button onclick="showTasks()">Tasks</button>
+      <button onclick="showPreviousTasks()">Previous Tasks</button>
+    </div>
+    <div id="tasks-display">
+      <p>No Task to do</p>
+      <p>ENJOY the Day</p>
+    </div>
+  </div>
+  <script src="js/firebase.js" type="module"></script>
+  <script src="js/student.js" type="module"></script> 
+</body>
+</html>
